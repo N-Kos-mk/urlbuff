@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>urlbuff</title>
+</head>
+<body>
+  <input id="urlInput" type="text" style="display:block; margin-bottom:10px;" />
+  <button 
+    id="goButton" 
+    style="background-color:#4da6ff; color:white; font-size:16px; padding:8px 16px; border:none; cursor:pointer;"
+  >
+    Go
+  </button>
+  <script>
+    const input = document.getElementById("urlInput");
+    const button = document.getElementById("goButton");
+
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = params.get("url");
+    if (urlParam) {
+      input.value = urlParam;
+    }
+
+    button.addEventListener("click", () => {
+      const value = input.value.trim();
+      if (value) {
+        window.location.href = value;
+      }
+    });
+  </script>
+</body>
+</html>
